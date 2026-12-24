@@ -1,0 +1,30 @@
+{
+  "match": [
+    {
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -NoP -EncodedCommand VwByAGkAdABlAC0ASABvAHMAdAAgACcAaABlAGwAbABvACcA"
+    },
+    {
+      "Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "CommandLine": "pwsh -enc VwByAGkAdABlAC0ASABvAHMAdAAgACcAaABlAGwAbABvACcA"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell -e VwByAGkAdABlAC0ASABvAHMAdAAgACcAaABlAGwAbABvACcA"
+    }
+  ],
+  "no_match": [
+    {
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -ExecutionPolicy Bypass -File C:\\Scripts\\inventory.ps1"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -Command Get-Service"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\cmd.exe",
+      "CommandLine": "cmd.exe /c echo -enc VwByAGkAdABlAC0ASABvAHMAdAAgACcAaABlAGwAbABvACcA"
+    }
+  ]
+}

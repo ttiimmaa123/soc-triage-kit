@@ -1,0 +1,23 @@
+title: Shell Connection Through /dev/tcp
+id: b201eeb9-e8c0-4ff1-8035-a2c407d31485
+status: experimental
+description: Detects a shell command line that redirects to /dev/tcp or /dev/udp, as many reverse shells do.
+references:
+    - https://attack.mitre.org/techniques/T1059/004/
+author: soc-triage-kit contributors
+date: 2026-12-24
+tags:
+    - attack.execution
+    - attack.t1059.004
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        CommandLine|contains:
+            - '/dev/tcp/'
+            - '/dev/udp/'
+    condition: selection
+falsepositives:
+    - Health-check scripts that test a port with bash
+level: high

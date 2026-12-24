@@ -1,0 +1,147 @@
+{
+  "attack_version": "20.2",
+  "rules": [
+    {
+      "id": "brute-force",
+      "technique": "T1110",
+      "level": "medium",
+      "min_count": 5,
+      "all": [{"field": "event_id", "regex": "^(4625|4771|4776)$"}],
+      "why": {"en": "Five or more failed logon events", "ru": "Пять или больше неудачных входов"}
+    },
+    {
+      "id": "brute-force-ssh",
+      "technique": "T1110",
+      "level": "medium",
+      "min_count": 5,
+      "all": [{"field": "message", "regex": "Failed password for|authentication failure"}],
+      "why": {"en": "Five or more failed SSH/PAM logons", "ru": "Пять или больше неудачных входов по SSH/PAM"}
+    },
+    {
+      "id": "brute-force-rule-name",
+      "technique": "T1110",
+      "level": "medium",
+      "all": [{"field": "rule", "regex": "brute.?force|password spray|(multiple|excessive) failed log(i|o)ns?"}],
+      "why": {"en": "The alert name says brute force", "ru": "Название алерта указывает на перебор паролей"}
+    },
+    {
+      "id": "encoded-powershell",
+      "technique": "T1059.001",
+      "level": "high",
+      "all": [{"field": "command", "regex": "(powershell|pwsh).*\\s[-/\u2013]e(c|n[a-z]*)?\\s+[\"']?[A-Za-z0-9+/=]{16,}"}],
+      "why": {"en": "PowerShell started with an encoded command", "ru": "PowerShell запущен с закодированной командой"}
+    },
+    {
+      "id": "command-obfuscation",
+      "technique": "T1027.010",
+      "level": "medium",
+      "all": [{"field": "command", "regex": "(powershell|pwsh).*\\s[-/\u2013]e(c|n[a-z]*)?\\s+[\"']?[A-Za-z0-9+/=]{16,}|frombase64string"}],
+      "why": {"en": "The command line hides its content in Base64", "ru": "Команда скрывает содержимое в Base64"}
+    },
+    {
+      "id": "download-tool",
+      "technique": "T1105",
+      "level": "high",
+      "all": [{"field": "command", "regex": "certutil.*[-/](urlcache|verifyctl).*https?:|bitsadmin.*/transfer|downloadstring|downloadfile|(invoke-webrequest|iwr|curl|wget)\\b.*https?:"}],
+      "why": {"en": "A command downloads a file from the network", "ru": "Команда скачивает файл из сети"}
+    },
+    {
+      "id": "office-child-shell",
+      "technique": "T1204.002",
+      "level": "high",
+      "all": [
+        {"field": "ParentImage", "regex": "\\\\(winword|excel|powerpnt|outlook)\\.exe$"},
+        {"field": "Image", "regex": "\\\\(cmd|powershell|pwsh|wscript|cscript|mshta|rundll32)\\.exe$"}
+      ],
+      "why": {"en": "An Office program started a shell or script host", "ru": "Программа Office запустила оболочку или интерпретатор"}
+    },
+    {
+      "id": "phishing-link",
+      "technique": "T1566.002",
+      "level": "medium",
+      "all": [
+        {"field": "rule", "regex": "phish"},
+        {"field": "*", "regex": "h(tt|xx)ps?(\\[?:\\]?|\\[)//"}
+      ],
+      "why": {"en": "A phishing alert that contains a link", "ru": "Алерт о фишинге содержит ссылку"}
+    },
+    {
+      "id": "phishing-attachment",
+      "technique": "T1566.001",
+      "level": "medium",
+      "all": [
+        {"field": "rule", "regex": "phish"},
+        {"field": "*", "regex": "\\.(docm|xlsm|iso|img|lnk|hta|js|vbs|exe|scr|zip|rar|7z|one)\\b"}
+      ],
+      "why": {"en": "A phishing alert that names a risky attachment type", "ru": "В алерте о фишинге есть вложение опасного типа"}
+    },
+    {
+      "id": "log-cleared",
+      "technique": "T1685.005",
+      "level": "high",
+      "all": [{"field": "event_id", "regex": "^1102$"}],
+      "why": {"en": "The Windows Security log was cleared", "ru": "Журнал безопасности Windows очищен"}
+    },
+    {
+      "id": "log-cleared-command",
+      "technique": "T1685.005",
+      "level": "high",
+      "all": [{"field": "command", "regex": "wevtutil(\\.exe)?[\"']?\\s+(cl|clear-log)\\b|clear-eventlog"}],
+      "why": {"en": "A command clears Windows event logs", "ru": "Команда очищает журналы Windows"}
+    },
+    {
+      "id": "local-account-created",
+      "technique": "T1136.001",
+      "level": "medium",
+      "all": [{"field": "event_id", "regex": "^4720$"}],
+      "why": {"en": "A user account was created (check whether it is local or domain)", "ru": "Создана учётная запись (проверь, локальная или доменная)"}
+    },
+    {
+      "id": "admin-group-change",
+      "technique": "T1098.007",
+      "level": "high",
+      "all": [
+        {"field": "event_id", "regex": "^4732$"},
+        {"field": "*", "regex": "S-1-5-32-544"}
+      ],
+      "why": {"en": "An account was added to the local Administrators group", "ru": "Учётная запись добавлена в локальную группу администраторов"}
+    },
+    {
+      "id": "scheduled-task",
+      "technique": "T1053.005",
+      "level": "medium",
+      "all": [{"field": "command", "regex": "schtasks(\\.exe)?[\"']?\\s.*/create"}],
+      "why": {"en": "A scheduled task was created from the command line", "ru": "Из командной строки создана задача планировщика"}
+    },
+    {
+      "id": "shadow-copies-deleted",
+      "technique": "T1490",
+      "level": "high",
+      "all": [{"field": "command", "regex": "vssadmin.*delete\\s+shadows|wmic.*shadowcopy.*delete|wbadmin.*delete\\s+catalog"}],
+      "why": {"en": "A command deletes backups or shadow copies", "ru": "Команда удаляет резервные или теневые копии"}
+    },
+    {
+      "id": "unix-reverse-shell",
+      "technique": "T1059.004",
+      "level": "high",
+      "all": [{"field": "command", "regex": "/dev/(tcp|udp)/[^/\\s]+/\\d+"}],
+      "why": {"en": "A shell opens a network connection through /dev/tcp", "ru": "Оболочка открывает сетевое соединение через /dev/tcp"}
+    }
+  ],
+  "techniques": {
+    "T1053.005": {"name": "Scheduled Task", "tactics": ["execution", "persistence", "privilege-escalation"]},
+    "T1059.001": {"name": "PowerShell", "tactics": ["execution"]},
+    "T1059.004": {"name": "Unix Shell", "tactics": ["execution"]},
+    "T1027.010": {"name": "Command Obfuscation", "tactics": ["stealth"]},
+    "T1078": {"name": "Valid Accounts", "tactics": ["stealth", "persistence", "privilege-escalation", "initial-access"]},
+    "T1098.007": {"name": "Additional Local or Domain Groups", "tactics": ["persistence", "privilege-escalation"]},
+    "T1105": {"name": "Ingress Tool Transfer", "tactics": ["command-and-control"]},
+    "T1110": {"name": "Brute Force", "tactics": ["credential-access"]},
+    "T1136.001": {"name": "Local Account", "tactics": ["persistence"]},
+    "T1204.002": {"name": "Malicious File", "tactics": ["execution"]},
+    "T1490": {"name": "Inhibit System Recovery", "tactics": ["impact"]},
+    "T1566.001": {"name": "Spearphishing Attachment", "tactics": ["initial-access"]},
+    "T1566.002": {"name": "Spearphishing Link", "tactics": ["initial-access"]},
+    "T1685.005": {"name": "Clear Windows Event Logs", "tactics": ["defense-impairment"]}
+  }
+}

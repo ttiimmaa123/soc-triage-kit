@@ -1,0 +1,30 @@
+{
+  "match": [
+    {
+      "EventID": 4732,
+      "TargetSid": "S-1-5-32-544",
+      "TargetUserName": "Administrators",
+      "SubjectUserName": "jdoe"
+    },
+    {
+      "EventID": 4732,
+      "TargetSid": "S-1-5-32-544",
+      "TargetUserName": "Администраторы",
+      "SubjectUserName": "helpdesk"
+    }
+  ],
+  "no_match": [
+    {
+      "EventID": 4732,
+      "TargetSid": "S-1-5-32-555",
+      "TargetUserName": "Remote Desktop Users",
+      "SubjectUserName": "jdoe"
+    },
+    {
+      "EventID": 4732,
+      "TargetSid": "S-1-5-32-544",
+      "TargetUserName": "Administrators",
+      "SubjectUserName": "WS-0142$"
+    }
+  ]
+}

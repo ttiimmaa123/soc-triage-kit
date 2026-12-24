@@ -1,0 +1,30 @@
+title: File Download With Certutil
+id: 03408773-7dc0-4e0c-94b8-65a2f7030348
+status: experimental
+description: Detects certutil.exe used to fetch a file from a URL.
+references:
+    - https://attack.mitre.org/techniques/T1105/
+author: soc-triage-kit contributors
+date: 2026-12-24
+tags:
+    - attack.command-and-control
+    - attack.t1105
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\certutil.exe'
+    selection_action:
+        CommandLine|contains:
+            - 'urlcache'
+            - 'verifyctl'
+    selection_url:
+        CommandLine|contains:
+            - 'http://'
+            - 'https://'
+            - 'ftp://'
+    condition: all of selection_*
+falsepositives:
+    - Administrators testing certificate revocation lists by hand
+level: high

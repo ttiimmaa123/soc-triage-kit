@@ -1,0 +1,20 @@
+{
+  "match": [
+    {
+      "EventID": 1102,
+      "Provider_Name": "Microsoft-Windows-Eventlog",
+      "SubjectUserName": "jdoe"
+    }
+  ],
+  "no_match": [
+    {
+      "EventID": 4624,
+      "Provider_Name": "Microsoft-Windows-Security-Auditing",
+      "TargetUserName": "jdoe"
+    },
+    {
+      "EventID": 1102,
+      "Provider_Name": "Example-Application"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+_time,rule_name,recipient,sender,subject,url,attachment
+2026-01-15T11:02:31Z,User Reported Phishing,j.smith@corp.example,billing@invoice-portal.example,Overdue invoice 4471,hxxps://login.invoice-portal[.]example/verify?id=4471,invoice_4471.zip

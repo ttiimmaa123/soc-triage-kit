@@ -1,0 +1,27 @@
+title: PowerShell Started With An Encoded Command
+id: 87201710-e8c0-4f63-8c99-03f4d3fe3a06
+status: experimental
+description: Detects powershell.exe or pwsh.exe started with a Base64-encoded command line.
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+author: soc-triage-kit contributors
+date: 2026-12-24
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.stealth
+    - attack.t1027.010
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_flag:
+        CommandLine|re: '(?i)\s[-/]e(c|n[a-z]*)?\s+["'']?[A-Za-z0-9+/=]{16,}'
+    condition: all of selection_*
+falsepositives:
+    - Management agents and deployment tools that pass scripts as encoded commands
+level: medium
